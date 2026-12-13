@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GHOST//COPY</title>
+<style>
+:root{--bg:#030509;--panel:#0a0c12;--panel2:#0e1119;--line:#3a0f1a;--line2:#5a1626;--red:#ff405c;--cyan:#55f6ff;--yellow:#f5e642;--green:#4dff9a;--txt:#c9d1d9;--dim:#6b7280}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--txt);font:13px/1.5 "Cascadia Mono","Cascadia Code",Consolas,ui-monospace,monospace}
+body:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:9;background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px)}
+header{display:flex;align-items:center;gap:14px;padding:14px 22px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#07090f,var(--bg))}
+.logo{font-size:18px;font-weight:700;letter-spacing:.16em;color:var(--red);text-shadow:0 0 12px rgba(255,64,92,.45)}
+.logo span{color:var(--cyan)}
+.ver{color:var(--dim);font-size:11px;letter-spacing:.14em}
+.status{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.18em;text-transform:uppercase}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--dim)}
+.dot.run{background:var(--cyan);box-shadow:0 0 10px var(--cyan);animation:pulse 1s infinite alternate}
+.dot.ok{background:var(--green)}.dot.err{background:var(--red)}.dot.stop{background:var(--yellow)}
+@keyframes pulse{to{opacity:.35}}
+main{display:grid;grid-template-columns:400px 1fr;gap:16px;padding:16px 22px;max-width:1500px;margin:0 auto}
+@media(max-width:980px){main{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);position:relative}
+.panel>h2{margin:0;padding:9px 12px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cyan);border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
+.panel>h2 small{color:var(--dim);letter-spacing:.08em;text-transform:none;font-weight:400}
+.body{padding:12px}
+label{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim);margin:10px 0 4px}
+label:first-child{margin-top:0}
+input[type=text],input[type=number],textarea{width:100%;background:#05070c;border:1px solid var(--line2);color:var(--txt);font:inherit;padding:7px 9px;outline:none}
+input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 1px rgba(85,246,255,.25)}
+textarea{min-height:52px;resize:vertical}
+.url{font-size:15px;padding:10px 11px;color:#fff}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:8px;align-items:flex-start;margin:7px 0;font-size:12px;color:var(--txt);cursor:pointer;text-transform:none;letter-spacing:normal}
+.check input{accent-color:var(--red);margin-top:3px}
+.check em{display:block;font-style:normal;color:var(--dim);font-size:11px}
+details{border-top:1px solid #1a1d26;margin-top:12px;padding-top:6px}
+summary{cursor:pointer;color:var(--yellow);font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:4px 0;list-style:none}
+summary::before{content:"▸ ";color:var(--red)}details[open] summary::before{content:"▾ "}
+.hint{color:var(--dim);font-size:11px;margin-top:4px}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+button{font:inherit;font-size:12px;letter-spacing:.16em;text-transform:uppercase;padding:9px 14px;border:1px solid var(--line2);background:#120509;color:var(--txt);cursor:pointer}
+button:hover:not(:disabled){border-color:var(--red);color:#fff}
+button:disabled{opacity:.35;cursor:not-allowed}
+button.primary{background:var(--red);border-color:var(--red);color:#05070c;font-weight:700;flex:1}
+button.primary:hover:not(:disabled){background:#ff6a80;color:#05070c}
+button.cyan{border-color:#1b5b63;color:var(--cyan);background:#04161a}
+.msg{margin-top:10px;font-size:12px;min-height:18px}.msg.err{color:var(--red)}
+.right{display:flex;flex-direction:column;gap:16px;min-width:0}
+.bar{height:10px;background:#05070c;border:1px solid var(--line2);overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--yellow));transition:width .4s}
+.bar.run i{background-size:30px 30px;background-image:linear-gradient(90deg,var(--red),var(--yellow)),repeating-linear-gradient(45deg,transparent 0 8px,rgba(0,0,0,.25) 8px 16px)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel2);border:1px solid #1a1d26;padding:8px 10px}
+.stat b{display:block;font-size:20px;color:var(--yellow);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.stat span{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.stat.err b{color:var(--red)}.stat.ok b{color:var(--green)}
+.target{margin-top:10px;color:var(--dim);font-size:12px;word-break:break-all}
+.target b{color:var(--cyan);font-weight:400}
+.now{font-size:11px;color:var(--dim);margin-top:8px;max-height:70px;overflow:hidden}
+.now div{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.now div::before{content:"⇣ ";color:var(--cyan)}
+.log{height:300px;overflow:auto;background:#020306;padding:8px 10px;font-size:12px;border-top:1px solid #11131a}
+.log div{white-space:pre-wrap;word-break:break-all}
+.l-ok{color:#9aa4b2}.l-info{color:var(--cyan)}.l-warn{color:var(--yellow)}.l-error{color:var(--red)}.l-skip{color:#7d6b9e}.l-done{color:var(--green);font-weight:700}
+.log .t{color:#3b4252;margin-right:8px}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{padding:6px 10px;border-bottom:1px solid #151821;text-align:left;vertical-align:top;word-break:break-all}
+th{color:var(--dim);font-weight:400;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+td.r{color:var(--red);white-space:nowrap;word-break:normal}
+.empty{color:var(--dim);padding:14px 12px;font-size:12px}
+.proj{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-bottom:1px solid #151821;cursor:pointer}
+.proj:hover b{color:var(--cyan)}.proj b{font-weight:400;color:var(--txt)}.proj span{color:var(--dim);font-size:11px;white-space:nowrap}
+.scroll{max-height:260px;overflow:auto}
+a{color:var(--cyan)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">GHOST<span>//</span>COPY</div>
+  <div class="ver">v__VERSION__ · COPIADOR DE WEBS OFFLINE</div>
+  <div class="status"><i class="dot" id="dot"></i><span id="phase">en espera</span></div>
+</header>
+<main>
+  <section class="panel">
+    <h2>Nueva copia <small>todo se queda en tu PC</small></h2>
+    <form class="body" id="form" autocomplete="off">
+      <label for="url">URL inicial</label>
+      <input class="url" type="text" id="url" placeholder="https://ejemplo.com/" required>
+      <div class="row">
+        <div><label for="project">Nombre del proyecto</label><input type="text" id="project" placeholder="(el dominio)"></div>
+        <div><label for="max_depth">Profundidad</label><input type="number" id="max_depth" min="0" value="5"></div>
+      </div>
+      <label for="output_dir">Carpeta de salida</label>
+      <input type="text" id="output_dir" value="__DEFAULT_OUT__">
+      <label class="check"><input type="checkbox" id="resume" checked><span>Reanudar si ya existe<em>Salta lo ya descargado y sigue donde se quedó.</em></span></label>
+
+      <details>
+        <summary>Alcance</summary>
+        <label class="check"><input type="checkbox" id="external_resources" checked><span>Descargar recursos externos<em>CSS, imágenes y fuentes de CDN para que la copia se vea bien. Las páginas de otros dominios nunca se copian.</em></span></label>
+        <label class="check"><input type="checkbox" id="subdomains"><span>Incluir subdominios<em>blog.ejemplo.com, docs.ejemplo.com…</em></span></label>
+        <label class="check"><input type="checkbox" id="stay_under_path"><span>Solo bajo la carpeta inicial<em>Con https://web.com/docs/ no sale de /docs/.</em></span></label>
+        <label for="include">Incluir solo páginas que coincidan</label>
+        <textarea id="include" placeholder="*/blog/*&#10;re:/articulos/\d+"></textarea>
+        <label for="exclude">Excluir URLs</label>
+        <textarea id="exclude" placeholder="*/login*&#10;*.zip&#10;*?replytocom=*"></textarea>
+        <div class="hint">Una regla por línea. * y ? son comodines; texto sin comodines = «contiene»; <b>re:</b> = expresión regular.</div>
+      </details>
+      <details>
+        <summary>Límites</summary>
+        <div class="row">
+          <div><label for="max_pages">Páginas máx.</label><input type="number" id="max_pages" min="0" value="500"></div>
+          <div><label for="max_total_mb">Total máx. (MB)</label><input type="number" id="max_total_mb" min="0" step="any" value="500"></div>
+          <div><label for="max_file_mb">Por archivo (MB)</label><input type="number" id="max_file_mb" min="0" step="any" value="50"></div>
+          <div><label for="timeout">Tiempo de espera (s)</label><input type="number" id="timeout" min="2" value="20"></div>
+        </div>
+        <div class="hint">0 = sin límite.</div>
+      </details>
+      <details>
+        <summary>Cortesía</summary>
+        <div class="row">
+          <div><label for="delay">Pausa entre peticiones (s)</label><input type="number" id="delay" min="0" step="0.1" value="0.5"></div>
+          <div><label for="concurrency">Descargas a la vez</label><input type="number" id="concurrency" min="1" max="16" value="2"></div>
+        </div>
+        <label for="user_agent">User-Agent</label>
+        <input type="text" id="user_agent" value="__DEFAULT_UA__">
+        <label class="check"><input type="checkbox" id="respect_robots" checked><span>Respetar robots.txt<em>Desactívalo solo en webs tuyas o con permiso.</em></span></label>
+      </details>
+
+      <div class="btns">
+        <button class="primary" id="go" type="submit">▶ Copiar</button>
+        <button id="stop" type="button" disabled>■ Detener</button>
+      </div>
+      <div class="msg" id="msg"></div>
+    </form>
+  </section>
+
+  <div class="right">
+    <section class="panel">
+      <h2>Progreso <small id="elapsed"></small></h2>
+      <div class="body">
+        <div class="bar" id="bar"><i></i></div>
+        <div class="stats">
+          <div class="stat ok"><b id="s-ok">0</b><span>archivos</span></div>
+          <div class="stat"><b id="s-pages">0</b><span>páginas</span></div>
+          <div class="stat"><b id="s-bytes">0 B</b><span>descargado</span></div>
+          <div class="stat"><b id="s-queue">0</b><span>en cola</span></div>
+          <div class="stat err"><b id="s-err">0</b><span>errores</span></div>
+          <div class="stat"><b id="s-skip">0</b><span>omitidas</span></div>
+          <div class="stat"><b id="s-redir">0</b><span>redirecciones</span></div>
+          <div class="stat"><b id="s-speed">—</b><span>velocidad</span></div>
+        </div>
+        <div class="target" id="target">Escribe una URL y pulsa <b>Copiar</b>.</div>
+        <div class="now" id="now"></div>
+        <div class="btns">
+          <button class="cyan" id="b-copy" disabled>Abrir copia</button>
+          <button class="cyan" id="b-report" disabled>Ver informe</button>
+          <button class="cyan" id="b-folder" disabled>Abrir carpeta</button>
+        </div>
+      </div>
+    </section>
+    <section class="panel">
+      <h2>Registro <small>últimas líneas</small></h2>
+      <div class="log" id="log"><div class="l-info">GHOST//COPY listo.</div></div>
+    </section>
+    <section class="panel">
+      <h2>Errores <small id="errcount"></small></h2>
+      <div class="scroll" id="errors"><div class="empty">Sin errores.</div></div>
+    </section>
+    <section class="panel">
+      <h2>Copias anteriores <small>clic para cargar sus ajustes</small></h2>
+      <div class="body scroll" id="projects"><div class="empty">—</div></div>
+    </section>
+  </div>
+</main>
+<script>
+"use strict";
+const TOKEN = "__TOKEN__";
+const $ = id => document.getElementById(id);
+const FIELDS = ["url","project","output_dir","max_depth","max_pages","max_total_mb","max_file_mb","timeout","delay","concurrency","user_agent","include","exclude"];
+const CHECKS = ["resume","external_resources","subdomains","stay_under_path","respect_robots"];
+let timer = null, lastLog = 0, prevBytes = null, prevT = 0, speed = 0;
+
+async function api(path, body) {
+  const opt = {headers: {"X-GC-Token": TOKEN}};
+  if (body !== undefined) { opt.method = "POST"; opt.headers["Content-Type"] = "application/json"; opt.body = JSON.stringify(body); }
+  const r = await fetch(path, opt);
+  const j = await r.json().catch(() => ({error: "respuesta no válida"}));
+  if (!r.ok) throw new Error(j.error || ("HTTP " + r.status));
+  return j;
+}
+function human(n) {
+  const u = ["B","KB","MB","GB"]; let i = 0;
+  while (n >= 1024 && i < 3) { n /= 1024; i++; }
+  return (i ? n.toFixed(1) : n.toFixed(0)) + " " + u[i];
+}
+function esc(s) { return String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c])); }
+function msg(t, err) { $("msg").textContent = t || ""; $("msg").className = "msg" + (err ? " err" : ""); }
+
+function settingsFromForm() {
+  const s = {};
+  for (const f of FIELDS) s[f] = $(f).value;
+  for (const c of CHECKS) s[c] = $(c).checked;
+  return s;
+}
+function fillForm(s) {
+  for (const f of FIELDS) if (s[f] !== undefined && $(f)) $(f).value = s[f];
+  for (const c of CHECKS) if (s[c] !== undefined) $(c).checked = !!s[c];
+  $("resume").checked = true;
+}
+
+$("form").addEventListener("submit", async e => {
+  e.preventDefault();
+  msg("");
+  try {
+    await api("/api/start", settingsFromForm());
+    lastLog = 0; prevBytes = null; speed = 0;
+    $("log").innerHTML = "";
+    localStorage.setItem("gc-last", JSON.stringify(settingsFromForm()));
+    poll();
+  } catch (err) { msg(err.message, true); }
+});
+$("stop").addEventListener("click", async () => { try { await api("/api/stop", {}); msg("Deteniendo… se guarda el progreso."); } catch (e) { msg(e.message, true); } });
+for (const [id, what] of [["b-copy","copy"],["b-report","report"],["b-folder","folder"]])
+  $(id).addEventListener("click", async () => { try { await api("/api/open", {what}); } catch (e) { msg(e.message, true); } });
+
+function render(st) {
+  const j = st.job;
+  const running = st.running;
+  $("go").disabled = running; $("stop").disabled = !running;
+  $("b-copy").disabled = !st.has_copy; $("b-report").disabled = !st.has_report; $("b-folder").disabled = !j;
+  const dot = $("dot");
+  if (!j) { dot.className = "dot"; $("phase").textContent = "en espera"; return; }
+  dot.className = "dot " + (running ? "run" : j.phase === "terminado" ? "ok" : j.phase === "detenido" ? "stop" : j.phase === "error" ? "err" : "");
+  $("phase").textContent = j.phase;
+  const c = j.counts;
+  $("s-ok").textContent = c.ok; $("s-pages").textContent = j.pages; $("s-bytes").textContent = human(j.bytes);
+  $("s-queue").textContent = j.queue + j.in_flight.length; $("s-err").textContent = c.error;
+  $("s-skip").textContent = c.skipped; $("s-redir").textContent = c.redirect;
+  const now = Date.now() / 1000;
+  if (running) {
+    if (prevBytes !== null && now - prevT >= 1) { speed = speed * 0.6 + 0.4 * Math.max(0, (j.bytes - prevBytes) / (now - prevT)); prevBytes = j.bytes; prevT = now; }
+    if (prevBytes === null) { prevBytes = j.bytes; prevT = now; }
+    $("s-speed").textContent = human(speed) + "/s";
+  } else $("s-speed").textContent = j.elapsed ? human(j.bytes / Math.max(j.elapsed, 0.1)) + "/s" : "—";
+  const pct = running ? Math.max(2, j.progress * 100) : (j.phase === "terminado" ? 100 : j.progress * 100);
+  $("bar").querySelector("i").style.width = pct.toFixed(1) + "%";
+  $("bar").className = "bar" + (running ? " run" : "");
+  $("elapsed").textContent = j.elapsed ? Math.round(j.elapsed) + " s" : "";
+  $("target").innerHTML = "Origen <b>" + esc(j.start_url) + "</b><br>Destino <b>" + esc(j.root) + "</b>";
+  $("now").innerHTML = j.in_flight.map(u => "<div>" + esc(u) + "</div>").join("");
+  // log: append only new lines
+  const box = $("log"); const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 30;
+  for (const e of j.log) {
+    if (e.t <= lastLog) continue;
+    lastLog = e.t;
+    const d = document.createElement("div"); d.className = "l-" + e.level;
+    const t = new Date(e.t * 1000).toLocaleTimeString("es-ES");
+    d.innerHTML = '<span class="t">' + t + "</span>" + esc(e.msg);
+    box.appendChild(d);
+  }
+  while (box.children.length > 600) box.removeChild(box.firstChild);
+  if (atBottom) box.scrollTop = box.scrollHeight;
+  $("errcount").textContent = c.error ? c.error + "" : "";
+  $("errors").innerHTML = j.errors.length
+    ? "<table><tr><th>motivo</th><th>url</th><th>enlazada desde</th></tr>" + j.errors.slice().reverse().map(r =>
+        "<tr><td class='r'>" + esc(r.reason) + "</td><td>" + esc(r.url) + "</td><td>" + esc(r.referrer || "—") + "</td></tr>").join("") + "</table>"
+    : '<div class="empty">Sin errores.</div>';
+  if (st.fatal) msg(st.fatal, true);
+}
+
+async function poll() {
+  clearTimeout(timer);
+  try {
+    const st = await api("/api/state");
+    render(st);
+    timer = setTimeout(poll, st.running ? 700 : 4000);
+    if (!st.running && window._wasRunning) loadProjects();
+    window._wasRunning = st.running;
+  } catch (e) {
+    $("dot").className = "dot err"; $("phase").textContent = "sin conexión";
+    msg("La herramienta está cerrada. Vuelve a abrir GhostCopy.cmd.", true);
+    timer = setTimeout(poll, 3000);
+  }
+}
+async function loadProjects() {
+  try {
+    const r = await api("/api/projects", {output_dir: $("output_dir").value});
+    const box = $("projects");
+    if (!r.projects.length) { box.innerHTML = '<div class="empty">Aún no hay copias en esta carpeta.</div>'; return; }
+    box.innerHTML = "";
+    for (const p of r.projects) {
+      const d = document.createElement("div"); d.className = "proj";
+      d.innerHTML = "<b>" + esc(p.project) + " · " + esc(p.url) + "</b><span>" + p.files + " archivos" + (p.pending ? " · " + p.pending + " pendientes" : "") + " · " + new Date(p.modified * 1000).toLocaleString("es-ES") + "</span>";
+      d.addEventListener("click", () => { fillForm(p.settings); msg("Ajustes cargados. Pulsa Copiar para reanudar o actualizar."); });
+      box.appendChild(d);
+    }
+  } catch (e) { /* ignore */ }
+}
+try { const last = JSON.parse(localStorage.getItem("gc-last") || "null"); if (last) { fillForm(last); $("url").value = ""; } } catch (e) {}
+$("output_dir").addEventListener("change", loadProjects);
+poll(); loadProjects();
+</script>
+</body>
+</html>

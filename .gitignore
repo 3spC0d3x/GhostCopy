@@ -1,0 +1,4 @@
+# copias descargadas y cache
+copias/
+__pycache__/
+*.pyc

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="340" viewBox="0 0 1200 340" role="img" aria-label="GHOST//COPY by 3spC0d3x">
+  <!-- GHOST//IDE · https://github.com/3spC0d3x -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4b0e1c"/><stop offset="0.45" stop-color="#1b0910"/><stop offset="1" stop-color="#030509"/>
+    </linearGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#ff405c" stroke-opacity=".07"/></pattern>
+    <pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#ffffff" fill-opacity=".03"/></pattern>
+    <filter id="glow" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <style>
+      .disp{font-family:'Bahnschrift SemiCondensed','Bahnschrift','Roboto Condensed','Arial Narrow',sans-serif;font-weight:700}
+      .mono{font-family:Consolas,'Cascadia Mono','JetBrains Mono','DejaVu Sans Mono',monospace}
+      .g1{opacity:0;animation:g 6s steps(1) infinite}
+      @keyframes g{0%,93%,100%{transform:translate(0,0);opacity:0}94%{transform:translate(-4px,0);opacity:.85}96%{transform:translate(3px,1px);opacity:.85}}
+      .bar{animation:s 3.2s ease-in-out infinite alternate}
+      @keyframes s{from{width:40px}to{width:300px}}
+    </style>
+  </defs>
+  <rect width="1200" height="340" fill="url(#bg)"/><rect width="1200" height="340" fill="url(#grid)"/><rect width="1200" height="340" fill="url(#scan)"/>
+  <path d="M40 40H1132L1160 68V300H68L40 272Z" fill="#0a0c12" fill-opacity=".86" stroke="#3a1420" stroke-width="2"/>
+  <path d="M40 40H120" stroke="#ff405c" stroke-width="3"/><path d="M1080 300H1160" stroke="#55f6ff" stroke-width="3"/>
+  <text x="76" y="86" class="mono" font-size="15" letter-spacing="4" fill="#ff405c">SISTEMA // COPY</text>
+  <text x="1124" y="86" class="mono" font-size="15" letter-spacing="3" fill="#7d8294" text-anchor="end">v1.0.0 · PYTHON</text>
+  <g class="g1"><text x="72" y="178" class="disp" font-size="92" letter-spacing="6" fill="#ff405c">GHOST//COPY</text></g>
+  <g class="g1" style="animation-delay:.08s"><text x="80" y="180" class="disp" font-size="92" letter-spacing="6" fill="#55f6ff">GHOST//COPY</text></g>
+  <text x="76" y="178" class="disp" font-size="92" letter-spacing="6" fill="#e6e8ee">GHOST<tspan fill="#ff405c" filter="url(#glow)">//</tspan>COPY</text>
+  <text x="80" y="222" class="mono" font-size="22" letter-spacing="7" fill="#55f6ff">COPIADOR DE WEBS OFFLINE</text>
+  <rect class="bar" x="80" y="244" width="300" height="6" fill="#f5e642" filter="url(#glow)"/>
+  <text x="1124" y="268" class="mono" font-size="16" letter-spacing="3" fill="#7d8294" text-anchor="end">BY <tspan fill="#f5e642" font-weight="700">3spC0d3x</tspan></text>
+</svg>

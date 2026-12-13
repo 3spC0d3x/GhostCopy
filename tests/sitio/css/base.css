@@ -1,0 +1,3 @@
+@import "tema.css";
+@font-face{font-family:M;src:url(../fonts/mono.woff2) format("woff2")}
+body{background:url("../img/fondo.png")}
