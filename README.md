@@ -6,7 +6,7 @@
   <img alt="autor" src="https://img.shields.io/badge/BY-3spC0d3x-f5e642?style=for-the-badge&labelColor=0a0c12">
   <img alt="versión" src="https://img.shields.io/badge/v1.0.0-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
   <img alt="python" src="https://img.shields.io/badge/PYTHON-3.9%2B%20%C2%B7%20STDLIB-55f6ff?style=for-the-badge&labelColor=0a0c12">
-  <img alt="tests" src="https://img.shields.io/badge/TESTS-15%20OK-55f6ff?style=for-the-badge&labelColor=0a0c12">
+  <a href="https://github.com/3spC0d3x/GhostCopy/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/GhostCopy/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=0a0c12"></a>
   <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-MIT-f5e642?style=for-the-badge&labelColor=0a0c12">
 </p>
 
@@ -25,7 +25,7 @@ imágenes, fuentes…) con los enlaces cambiados a rutas locales. Implementació
   <sub><code>INTERFAZ · COPIA DEL SITIO DE PRUEBA LOCAL</code></sub>
 </p>
 
-## ▌ `02` · USO RÁPIDO
+## ▌ `02` · CÓMO SE USA
 
 1. Descarga el zip desde [**Releases**](../../releases) (o clona el repo) y descomprímelo.
 2. Doble clic en **`GhostCopy.cmd`**. Se abre la interfaz en `http://127.0.0.1:8765/`.
@@ -73,6 +73,9 @@ py tests\linkcheck.py <carpeta web>          # comprueba que no haya enlaces loc
 Levanta una web de prueba **local** con casos difíciles (redirecciones, gzip, `robots.txt`, 404, `srcset`,
 `@import`, Latin-1, nombres que chocan en Windows, `?query`, `<base href>`…) y comprueba la copia, los
 límites, detener/reanudar sin volver a descargar y la seguridad de la interfaz. No necesita Internet.
+
+Se ejecutan solas en **GitHub Actions** (Windows, Python 3.9 y 3.13) con cada cambio; la insignia **TESTS** de arriba
+muestra el resultado. Historial de versiones en [CHANGELOG.md](CHANGELOG.md).
 
 ## ▌ `05` · SEGURIDAD Y PRIVACIDAD
 
