@@ -28,6 +28,11 @@ imágenes, fuentes…) con los enlaces cambiados a rutas locales. Implementació
   <sub><code>INTERFAZ · COPIA DEL SITIO DE PRUEBA LOCAL</code></sub>
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Demo animada" width="820"><br>
+  <sub><code>DEMO · SITIO DE PRUEBA LOCAL</code></sub>
+</p>
+
 ## ▌ `02` · CÓMO SE USA
 
 1. Descarga el zip desde [**Releases**](../../releases) (o clona el repo) y descomprímelo.

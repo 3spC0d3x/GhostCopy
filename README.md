@@ -28,6 +28,11 @@ all you need is Python 3.9 or newer.
   <sub><code>INTERFACE · COPYING THE LOCAL TEST SITE</code></sub>
 </p>
 
+<p align="center">
+  <img src="assets/demo.gif" alt="Animated demo" width="820"><br>
+  <sub><code>DEMO · LOCAL TEST SITE</code></sub>
+</p>
+
 > The interface and the command-line options are in Spanish.
 
 ## ▌ `02` · HOW TO USE IT

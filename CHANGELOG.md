@@ -8,6 +8,7 @@ Todos los cambios importantes de GhostCopy. Formato basado en [Keep a Changelog]
 - Pruebas automáticas en GitHub Actions (Windows, Python 3.9 y 3.13) con insignia en el README.
 - README en inglés (la versión en español pasa a `README.es.md`).
 - Análisis de seguridad con CodeQL y avisos de Dependabot para las dependencias.
+- GIF de demostración en el README (`assets/demo.gif`, con datos de prueba).
 
 ### Corregido
 - En Windows con Python 3.13, algunos archivos válidos (p. ej. `app.js?v=3`) se rechazaban de forma intermitente como «ruta local insegura». La comprobación ya no depende de `Path.resolve()`.
