@@ -158,7 +158,8 @@ class SiteTests(unittest.TestCase):
         self.assertIn("url('../img/logo.png')", (web / "css" / "tema.css").read_text())
         # latin-1 page keeps its bytes
         self.assertIn("Año, café".encode("latin-1"), (web / "latin.html").read_bytes())
-        self.assertEqual(summary["counts"]["error"], 1)
+        errores = [(u, r.http, r.reason) for u, r in c.records.items() if r.status == "error"]
+        self.assertEqual(summary["counts"]["error"], 1, errores)
         self.assertEqual(summary["skipped_by_reason"].get("bloqueada por robots.txt"), 1)
 
     def test_ignore_robots_and_exclude(self):
