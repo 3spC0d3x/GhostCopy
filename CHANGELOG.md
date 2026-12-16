@@ -7,6 +7,9 @@ Todos los cambios importantes de GhostCopy. Formato basado en [Keep a Changelog]
 ### Añadido
 - Pruebas automáticas en GitHub Actions (Windows, Python 3.9 y 3.13) con insignia en el README.
 
+### Corregido
+- En Windows con Python 3.13, algunos archivos válidos (p. ej. `app.js?v=3`) se rechazaban de forma intermitente como «ruta local insegura». La comprobación ya no depende de `Path.resolve()`.
+
 ## [1.0.0] - 2026-12-13
 
 ### Añadido
