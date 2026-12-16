@@ -1,0 +1,28 @@
+name: Release
+
+# Al subir una etiqueta vX.Y.Z crea la release de GitHub con las notas de esa versión en CHANGELOG.md.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sacar las notas de CHANGELOG.md
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '
+            /^## \[/ { if (found) exit; if (index($0, "## [" v "]") == 1) { found=1; next } }
+            found && !/^\[[^]]+\]: / { print }
+          ' CHANGELOG.md > notas.md
+          if [ ! -s notas.md ]; then echo "::error::No hay sección [$version] en CHANGELOG.md"; exit 1; fi
+          cat notas.md
+      - name: Crear la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" --title "${{ github.event.repository.name }} $GITHUB_REF_NAME" --notes-file notas.md --verify-tag
