@@ -1,9 +1,15 @@
 name: Release
 
-# Al subir una etiqueta vX.Y.Z crea la release de GitHub con las notas de esa versión en CHANGELOG.md.
+# Crea la release de GitHub con las notas de esa versión en CHANGELOG.md.
+# Dos formas: subir una etiqueta vX.Y.Z, o en la pestaña Actions → Release → «Run workflow» escribiendo la versión.
 on:
   push:
     tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Versión a publicar (p. ej. 1.0.1). Debe tener su sección en CHANGELOG.md"
+        required: true
 
 permissions:
   contents: write
@@ -14,8 +20,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Sacar las notas de CHANGELOG.md
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
-          version="${GITHUB_REF_NAME#v}"
+          if [ -n "$INPUT_VERSION" ]; then version="${INPUT_VERSION#v}"; else version="${GITHUB_REF_NAME#v}"; fi
+          echo "TAG=v$version" >> "$GITHUB_ENV"
           awk -v v="$version" '
             /^## \[/ { if (found) exit; if (index($0, "## [" v "]") == 1) { found=1; next } }
             found && !/^\[[^]]+\]: / { print }
@@ -25,4 +34,4 @@ jobs:
       - name: Crear la release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" --title "${{ github.event.repository.name }} $GITHUB_REF_NAME" --notes-file notas.md --verify-tag
+        run: gh release create "$TAG" --title "${{ github.event.repository.name }} $TAG" --notes-file notas.md --target "$GITHUB_SHA"
