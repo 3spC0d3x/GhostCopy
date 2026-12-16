@@ -1,102 +1,108 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="GHOST//COPY — copiador de webs offline by 3spC0d3x" width="100%">
+  <img src="assets/banner.svg" alt="GHOST//COPY — offline website copier by 3spC0d3x" width="100%">
 </p>
 
 <p align="center">
-  <img alt="autor" src="https://img.shields.io/badge/BY-3spC0d3x-f5e642?style=for-the-badge&labelColor=0a0c12">
-  <img alt="versión" src="https://img.shields.io/badge/v1.0.0-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
+  <img alt="author" src="https://img.shields.io/badge/BY-3spC0d3x-f5e642?style=for-the-badge&labelColor=0a0c12">
+  <img alt="version" src="https://img.shields.io/badge/v1.0.0-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
   <img alt="python" src="https://img.shields.io/badge/PYTHON-3.9%2B%20%C2%B7%20STDLIB-55f6ff?style=for-the-badge&labelColor=0a0c12">
   <a href="https://github.com/3spC0d3x/GhostCopy/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/GhostCopy/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=0a0c12"></a>
-  <img alt="licencia" src="https://img.shields.io/badge/LICENCIA-MIT-f5e642?style=for-the-badge&labelColor=0a0c12">
+  <a href="https://github.com/3spC0d3x/GhostCopy/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/GhostCopy/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=0a0c12"></a>
+  <img alt="license" src="https://img.shields.io/badge/LICENSE-MIT-f5e642?style=for-the-badge&labelColor=0a0c12">
 </p>
 
-<p align="center"><code>// COPIA WEBS PARA VERLAS SIN CONEXIÓN · SIN DEPENDENCIAS · TODO EN TU PC //</code></p>
+<p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
+
+<p align="center"><code>// COPY WEBSITES TO BROWSE OFFLINE · NO DEPENDENCIES · EVERYTHING ON YOUR PC //</code></p>
 
 ---
 
-## ▌ `01` · QUÉ ES
+## ▌ `01` · WHAT IT IS
 
-**GHOST//COPY** recorre una web a partir de una URL y guarda una copia navegable (HTML, CSS, JS,
-imágenes, fuentes…) con los enlaces cambiados a rutas locales. Implementación propia en Python,
-**sin dependencias**: solo hace falta Python 3.9 o superior.
+**GHOST//COPY** crawls a website from a URL and saves a browsable copy (HTML, CSS, JS, images,
+fonts…) with links rewritten to local paths. Written from scratch in Python with **no dependencies**:
+all you need is Python 3.9 or newer.
 
 <p align="center">
-  <img src="assets/interfaz.png" alt="Interfaz de GHOST//COPY copiando un sitio de prueba local" width="820"><br>
-  <sub><code>INTERFAZ · COPIA DEL SITIO DE PRUEBA LOCAL</code></sub>
+  <img src="assets/interfaz.png" alt="GHOST//COPY interface copying a local test site" width="820"><br>
+  <sub><code>INTERFACE · COPYING THE LOCAL TEST SITE</code></sub>
 </p>
 
-## ▌ `02` · CÓMO SE USA
+> The interface and the command-line options are in Spanish.
 
-1. Descarga el zip desde [**Releases**](../../releases) (o clona el repo) y descomprímelo.
-2. Doble clic en **`GhostCopy.cmd`**. Se abre la interfaz en `http://127.0.0.1:8765/`.
-3. Escribe la URL, pulsa **▶ COPIAR** y mira el progreso.
-4. Al terminar: **ABRIR COPIA**, **VER INFORME** o **ABRIR CARPETA**.
+## ▌ `02` · HOW TO USE IT
 
-Cerrar la ventana negra apaga la herramienta. Si estaba copiando, la próxima vez **reanuda** donde se quedó.
+1. Download the zip from [**Releases**](../../releases) (or clone the repo) and extract it.
+2. Double-click **`GhostCopy.cmd`**. The interface opens at `http://127.0.0.1:8765/`.
+3. Type the URL, press **▶ COPIAR** (copy) and watch the progress.
+4. When it finishes: **ABRIR COPIA** (open copy), **VER INFORME** (view report) or **ABRIR CARPETA** (open folder).
+
+Closing the black window shuts the tool down. If it was copying, next time it **resumes** where it left off.
 
 ```powershell
 .\GhostCopy.cmd https://example.com -d 3 --max-paginas 200 -o C:\Copias
 py -m ghostcopy --help
 ```
 
-Opciones: `-o/--salida`, `-n/--nombre`, `-d/--profundidad`, `--max-paginas`, `--max-mb`, `--max-archivo-mb`,
-`--espera`, `-c/--hilos`, `--user-agent`, `--ignorar-robots`, `--sin-externos`, `--subdominios`,
-`--solo-carpeta`, `-i/--incluir`, `-x/--excluir` (repetibles), `--desde-cero`. `Ctrl+C` para y guarda el progreso.
+Options: `-o/--salida` (output), `-n/--nombre` (name), `-d/--profundidad` (depth), `--max-paginas` (pages),
+`--max-mb`, `--max-archivo-mb` (per file), `--espera` (delay), `-c/--hilos` (threads), `--user-agent`,
+`--ignorar-robots`, `--sin-externos` (no external), `--subdominios`, `--solo-carpeta` (only under start folder),
+`-i/--incluir`, `-x/--excluir` (repeatable), `--desde-cero` (start over). `Ctrl+C` stops and saves progress.
 
-## ▌ `03` · QUÉ HACE
+## ▌ `03` · WHAT IT DOES
 
-| Función | Detalle |
+| Feature | Details |
 |---|---|
-| `ALCANCE` | Solo el mismo sitio (`www.` y `http/https` cuentan igual). Opcional: subdominios o «solo bajo la carpeta inicial». Los recursos de CDN se bajan para que la copia se vea bien. |
-| `REGLAS` | Incluir/excluir una por línea: `*` y `?` comodines, texto = «contiene», `re:` = expresión regular. |
-| `LÍMITES` | Profundidad, nº de páginas, MB totales, MB por archivo, tiempo de espera. |
-| `CORTESÍA` | Pausa entre peticiones, descargas simultáneas, User-Agent configurable, respeta `robots.txt` y `Crawl-delay`, reintentos ante 5xx/429. |
-| `ENLACES` | Reescribe `href`, `src`, `srcset`, `poster`, `<style>`, `style=""`, `url()`, `@import`, `meta refresh`, iframes, SVG. Quita `<base href>`, `integrity` y CSP de `<meta>` que romperían la copia. |
-| `WINDOWS` | Nombres de archivo seguros (`CON`, `NUL`, mayúsculas que chocan, rutas largas, `?query`). Ninguna URL puede escribir fuera de la carpeta de la copia. |
-| `INFORME` | `informe.html` con errores (y desde qué página estaban enlazados), omitidas por motivo y tipos de archivo. |
+| `SCOPE` | Same site only (`www.` and `http/https` count as the same). Optional: subdomains or "only under the start folder". CDN assets are downloaded so the copy looks right. |
+| `RULES` | Include/exclude, one per line: `*` and `?` wildcards, plain text = "contains", `re:` = regular expression. |
+| `LIMITS` | Depth, number of pages, total MB, MB per file, delay. |
+| `POLITENESS` | Pause between requests, concurrent downloads, configurable User-Agent, honours `robots.txt` and `Crawl-delay`, retries on 5xx/429. |
+| `LINKS` | Rewrites `href`, `src`, `srcset`, `poster`, `<style>`, `style=""`, `url()`, `@import`, `meta refresh`, iframes, SVG. Removes `<base href>`, `integrity` and `<meta>` CSP that would break the copy. |
+| `WINDOWS` | Safe file names (`CON`, `NUL`, clashing upper/lower case, long paths, `?query`). No URL can write outside the copy folder. |
+| `REPORT` | `informe.html` with errors (and which page linked them), skipped URLs by reason and file types. |
 
 ```
-copias/<proyecto>/
-  ABRIR-COPIA.html     ← abre esto
-  informe.html
-  web/<dominio>/...    ← los archivos de la web
-  .ghostcopy/          ← estado para reanudar y originales sin reescribir
+copias/<project>/
+  ABRIR-COPIA.html     ← open this
+  informe.html         ← report
+  web/<domain>/...     ← the website files
+  .ghostcopy/          ← resume state and original, un-rewritten files
 ```
 
-## ▌ `04` · PRUEBAS
+## ▌ `04` · TESTS
 
 ```powershell
-.\Tests.cmd                                  # o: py -m unittest discover -s tests -v
-py tests\linkcheck.py <carpeta web>          # comprueba que no haya enlaces locales rotos
+.\Tests.cmd                                  # or: py -m unittest discover -s tests -v
+py tests\linkcheck.py <web folder>           # checks there are no broken local links
 ```
 
-Levanta una web de prueba **local** con casos difíciles (redirecciones, gzip, `robots.txt`, 404, `srcset`,
-`@import`, Latin-1, nombres que chocan en Windows, `?query`, `<base href>`…) y comprueba la copia, los
-límites, detener/reanudar sin volver a descargar y la seguridad de la interfaz. No necesita Internet.
+They start a **local** test site full of tricky cases (redirects, gzip, `robots.txt`, 404, `srcset`,
+`@import`, Latin-1, names that clash on Windows, `?query`, `<base href>`…) and check the copy, the
+limits, stop/resume without re-downloading, and the security of the interface. No Internet needed.
 
-Se ejecutan solas en **GitHub Actions** (Windows, Python 3.9 y 3.13) con cada cambio; la insignia **TESTS** de arriba
-muestra el resultado. Historial de versiones en [CHANGELOG.md](CHANGELOG.md).
+They run automatically on **GitHub Actions** (Windows, Python 3.9 and 3.13) on every change; the **TESTS**
+badge above shows the result. **CodeQL** scans the code for security issues. Version history in [CHANGELOG.md](CHANGELOG.md).
 
-## ▌ `05` · SEGURIDAD Y PRIVACIDAD
+## ▌ `05` · SECURITY AND PRIVACY
 
-- La interfaz solo escucha en `127.0.0.1`, comprueba la cabecera `Host` y exige un **token aleatorio** por
-  sesión: otras webs abiertas en tu navegador no pueden lanzar copias.
-- No ejecuta nada de lo que descarga. No inicia sesión ni guarda cookies: solo copia lo público.
-- Sin telemetría: nada sale de tu PC salvo las peticiones a la web que copias.
+- The interface only listens on `127.0.0.1`, checks the `Host` header and requires a **random token** per
+  session: other websites open in your browser cannot start copies.
+- It never runs anything it downloads. It does not log in or keep cookies: it only copies public content.
+- No telemetry: nothing leaves your PC except the requests to the site you are copying.
 
-## ▌ `06` · LÍMITES CONOCIDOS
+## ▌ `06` · KNOWN LIMITS
 
-- No ejecuta JavaScript: las webs que montan el contenido solo con JS (algunas SPA) quedan incompletas.
-- Formularios, buscadores y todo lo que necesite servidor no funciona en la copia.
-- Webs con módulos JS o `fetch()`: Chrome los bloquea desde `file://`. Sirve la carpeta con
-  `py -m http.server` dentro de `web\` y ábrela en `http://localhost:8000/`.
-- Rutas muy profundas pueden superar los 260 caracteres de Windows: usa una salida corta (`C:\Copias`).
+- It does not run JavaScript: sites that build their content only with JS (some SPAs) end up incomplete.
+- Forms, search boxes and anything that needs a server do not work in the copy.
+- Sites with JS modules or `fetch()`: Chrome blocks them from `file://`. Serve the folder with
+  `py -m http.server` inside `web\` and open `http://localhost:8000/`.
+- Very deep paths can exceed Windows' 260-character limit: use a short output folder (`C:\Copias`).
 
-> ⚠️ Respeta los derechos de autor y las condiciones de cada web: copia para uso personal o webs con permiso.
+> ⚠️ Respect copyright and each site's terms: copy for personal use or sites you have permission for.
 
 ---
 
 <p align="center">
-  <code>© 2026 3spC0d3x · GHOST//IDE · LICENCIA MIT</code><br>
-  <sub>Úsalo, cámbialo y compártelo libremente manteniendo el aviso de copyright. Ver <a href="LICENSE">LICENSE</a>.</sub>
+  <code>© 2026 3spC0d3x · GHOST//IDE · MIT LICENSE</code><br>
+  <sub>Use it, change it and share it freely, keeping the copyright notice. See <a href="LICENSE">LICENSE</a>.</sub>
 </p>
