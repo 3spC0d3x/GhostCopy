@@ -469,7 +469,7 @@ class Copier:
                 self.pages_done += 1  # reserved now so parallel workers can't overshoot the limit
             rec.local = self._claim_path(url, mime)
         target = self._stored_file(rec)
-        if not target.resolve().is_relative_to(self.root.resolve()):
+        if not _inside(self.root, target):
             with self.lock:
                 rec.status, rec.reason = "error", "ruta local insegura"
                 if mime in HTML_TYPES:
@@ -649,6 +649,22 @@ def _charset(body: bytes, ctype: str) -> str:
         return str(cs)
     except LookupError:
         return "utf-8"
+
+
+def _inside(root: Path, target: Path) -> bool:
+    """True if `target` stays inside `root`, checked on the path text only.
+
+    The old check used Path.resolve(), which reads the disk: on Windows with Python 3.13 it
+    sometimes rejected safe files as "ruta local insegura" while other workers were creating
+    folders (8 of 25 runs in CI). Both paths come from the same absolute root, so a
+    normalised textual check is enough to catch "..", absolute paths or another drive.
+    """
+    base = os.path.normcase(os.path.abspath(root))
+    dest = os.path.normcase(os.path.abspath(target))
+    try:
+        return os.path.commonpath([base, dest]) == base
+    except ValueError:  # different drives on Windows
+        return False
 
 
 def _sniff(body: bytes) -> str:

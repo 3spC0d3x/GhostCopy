@@ -14,10 +14,20 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).parent))
 
 import servidor_prueba  # noqa: E402
-from ghostcopy.crawler import Copier, Settings  # noqa: E402
+from ghostcopy.crawler import Copier, Settings, _inside  # noqa: E402
 from ghostcopy.links import html_links, rewrite_css, rewrite_html  # noqa: E402
 from ghostcopy.urls import Scope, compile_patterns, local_path_for, normalize, relative_link  # noqa: E402
 from linkcheck import check_copy  # noqa: E402
+
+
+class InsideTests(unittest.TestCase):
+    def test_inside(self):
+        root = Path(tempfile.gettempdir()) / "gc-raiz"
+        self.assertTrue(_inside(root, root / "web" / "host" / "app_1a2b.js"))
+        self.assertTrue(_inside(root, root / "carpeta-que-no-existe" / "x.png"))
+        self.assertFalse(_inside(root, root / ".." / "fuera.txt"))
+        self.assertFalse(_inside(root, root.parent / "gc-raiz-otra" / "x.txt"))
+        self.assertFalse(_inside(root, Path(root.anchor) / "x"))
 
 
 class UrlTests(unittest.TestCase):

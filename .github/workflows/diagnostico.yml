@@ -17,8 +17,8 @@ jobs:
       - shell: pwsh
         run: |
           $fallos = 0
-          for ($i = 1; $i -le 25; $i++) {
+          for ($i = 1; $i -le 40; $i++) {
             $o = python -m unittest tests.test_ghostcopy.SiteTests.test_full_copy 2>&1 | Out-String
             if ($LASTEXITCODE -ne 0) { $fallos++; "--- intento $i"; $o | Select-String -Pattern "AssertionError" -Context 0,3 }
           }
-          "fallos: $fallos de 25"
+          "fallos: $fallos de 40"
