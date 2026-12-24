@@ -1,14 +1,17 @@
 <p align="center">
-  <img src="assets/banner.svg" alt="GHOST//COPY — offline website copier by 3spC0d3x" width="100%">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/banner-movil.svg">
+    <img src="assets/banner.svg" alt="COPY — offline website copier, by 3spC0d3x" width="100%">
+  </picture>
 </p>
 
 <p align="center">
-  <img alt="author" src="https://img.shields.io/badge/BY-3spC0d3x-f5e642?style=for-the-badge&labelColor=0a0c12">
-  <img alt="version" src="https://img.shields.io/badge/v1.0.0-GHOST%2F%2FIDE-ff405c?style=for-the-badge&labelColor=0a0c12">
-  <img alt="python" src="https://img.shields.io/badge/PYTHON-3.9%2B%20%C2%B7%20STDLIB-55f6ff?style=for-the-badge&labelColor=0a0c12">
-  <a href="https://github.com/3spC0d3x/GhostCopy/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/GhostCopy/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=0a0c12"></a>
-  <a href="https://github.com/3spC0d3x/GhostCopy/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/GhostCopy/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=0a0c12"></a>
-  <img alt="license" src="https://img.shields.io/badge/LICENSE-MIT-f5e642?style=for-the-badge&labelColor=0a0c12">
+  <img alt="author" src="https://img.shields.io/badge/BY-3spC0d3x-ffffff?style=for-the-badge&labelColor=000000">
+  <img alt="version" src="https://img.shields.io/badge/VERSION-1.0.0-2b2b2b?style=for-the-badge&labelColor=000000">
+  <img alt="python" src="https://img.shields.io/badge/PYTHON-3.9%2B%20%C2%B7%20STDLIB-2b2b2b?style=for-the-badge&labelColor=000000">
+  <a href="https://github.com/3spC0d3x/GhostCopy/actions/workflows/ci.yml"><img alt="tests" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/GhostCopy/ci.yml?branch=main&label=TESTS&style=for-the-badge&labelColor=000000&color=2b2b2b"></a>
+  <a href="https://github.com/3spC0d3x/GhostCopy/actions/workflows/codeql.yml"><img alt="codeql" src="https://img.shields.io/github/actions/workflow/status/3spC0d3x/GhostCopy/codeql.yml?branch=main&label=CODEQL&style=for-the-badge&labelColor=000000&color=2b2b2b"></a>
+  <img alt="license" src="https://img.shields.io/badge/LICENSE-MIT-2b2b2b?style=for-the-badge&labelColor=000000">
 </p>
 
 <p align="center"><b>English</b> · <a href="README.es.md">Español</a></p>
@@ -17,7 +20,7 @@
 
 ---
 
-## ▌ `01` · WHAT IT IS
+## `01 /` What it is
 
 **GHOST//COPY** crawls a website from a URL and saves a browsable copy (HTML, CSS, JS, images,
 fonts…) with links rewritten to local paths. Written from scratch in Python with **no dependencies**:
@@ -35,7 +38,7 @@ all you need is Python 3.9 or newer.
 
 > The interface and the command-line options are in Spanish.
 
-## ▌ `02` · HOW TO USE IT
+## `02 /` How to use it
 
 1. Download the zip from [**Releases**](../../releases) (or clone the repo) and extract it.
 2. Double-click **`GhostCopy.cmd`**. The interface opens at `http://127.0.0.1:8765/`.
@@ -54,7 +57,7 @@ Options: `-o/--salida` (output), `-n/--nombre` (name), `-d/--profundidad` (depth
 `--ignorar-robots`, `--sin-externos` (no external), `--subdominios`, `--solo-carpeta` (only under start folder),
 `-i/--incluir`, `-x/--excluir` (repeatable), `--desde-cero` (start over). `Ctrl+C` stops and saves progress.
 
-## ▌ `03` · WHAT IT DOES
+## `03 /` What it does
 
 | Feature | Details |
 |---|---|
@@ -74,7 +77,7 @@ copias/<project>/
   .ghostcopy/          ← resume state and original, un-rewritten files
 ```
 
-## ▌ `04` · TESTS
+## `04 /` Tests
 
 ```powershell
 .\Tests.cmd                                  # or: py -m unittest discover -s tests -v
@@ -88,14 +91,14 @@ limits, stop/resume without re-downloading, and the security of the interface. N
 They run automatically on **GitHub Actions** (Windows, Python 3.9 and 3.13) on every change; the **TESTS**
 badge above shows the result. **CodeQL** scans the code for security issues. Version history in [CHANGELOG.md](CHANGELOG.md).
 
-## ▌ `05` · SECURITY AND PRIVACY
+## `05 /` Security and privacy
 
 - The interface only listens on `127.0.0.1`, checks the `Host` header and requires a **random token** per
   session: other websites open in your browser cannot start copies.
 - It never runs anything it downloads. It does not log in or keep cookies: it only copies public content.
 - No telemetry: nothing leaves your PC except the requests to the site you are copying.
 
-## ▌ `06` · KNOWN LIMITS
+## `06 /` Known limits
 
 - It does not run JavaScript: sites that build their content only with JS (some SPAs) end up incomplete.
 - Forms, search boxes and anything that needs a server do not work in the copy.
@@ -108,6 +111,6 @@ badge above shows the result. **CodeQL** scans the code for security issues. Ver
 ---
 
 <p align="center">
-  <code>© 2026 3spC0d3x · GHOST//IDE · MIT LICENSE</code><br>
+  <code>© 2026 3spC0d3x · MIT LICENSE</code><br>
   <sub>Use it, change it and share it freely, keeping the copyright notice. See <a href="LICENSE">LICENSE</a>.</sub>
 </p>
